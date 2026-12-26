@@ -19,3 +19,5 @@ adding timer
 logging the errors
 
 adding tests
+
+Update: the toy has grown into its own site, <a href="https://aremy.github.io/cartable/en/">Cartable</a>, with addition, subtraction, division and fractions.

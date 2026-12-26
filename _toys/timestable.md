@@ -4,4 +4,6 @@
 # See: https://jekyllrb.com/docs/themes/#overriding-theme-defaults
 layout: toys/timestable
 lang: fr
+title: Cartable
+link: https://aremy.github.io/cartable/
 ---
