@@ -3,30 +3,27 @@ layout: base
 title: My Blog
 ---
 
-<!-- This loops through the paginated posts -->
-{% for post in paginator.posts %}
-  <h1><a href="{{ post.url }}">{{ post.title }}</a></h1>
-  <p class="author">
-    <span class="date">{{ post.date }}</span>
-  </p>
-  <div class="content">
+<div class="container my-5">
+  <!-- This loops through the paginated posts -->
+  {% for post in paginator.posts %}
+  <article>
+    <h1><a class="text-reset link-underline link-underline-opacity-0" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h1>
+    <p class="text-body-secondary mb-4">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.date_format }}</time>
+    </p>
     {{ post.content }}
-  </div>
-{% endfor %}
+  </article>
+  {% endfor %}
 
-<!-- Pagination links -->
-<div class="pager">
-  <ul class="pagination">
-  {%- if paginator.previous_page %}
-    <li><a href="{{ paginator.previous_page_path | relative_url }}" class="previous-page">{{ paginator.previous_page }}</a></li>
-  {%- else %}
-    <li><div class="pager-edge">•</div></li>
-  {%- endif %}
-    <li><div class="current-page">{{ paginator.page }}</div></li>
-  {%- if paginator.next_page %}
-    <li><a href="{{ paginator.next_page_path | relative_url }}" class="next-page">{{ paginator.next_page }}</a></li>
-  {%- else %}
-    <li><div class="pager-edge">•</div></li>
-  {%- endif %}
-  </ul>
+  <nav class="mt-5" aria-label="Blog pages">
+    <ul class="pagination">
+      {%- if paginator.previous_page %}
+      <li class="page-item"><a class="page-link" href="{{ paginator.previous_page_path | relative_url }}" rel="prev">{{ paginator.previous_page }}</a></li>
+      {%- endif %}
+      <li class="page-item active" aria-current="page"><span class="page-link">{{ paginator.page }}</span></li>
+      {%- if paginator.next_page %}
+      <li class="page-item"><a class="page-link" href="{{ paginator.next_page_path | relative_url }}" rel="next">{{ paginator.next_page }}</a></li>
+      {%- endif %}
+    </ul>
+  </nav>
 </div>

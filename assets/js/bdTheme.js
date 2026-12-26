@@ -9,22 +9,14 @@
 (() => {
     'use strict'
 
-    const storedTheme = localStorage.getItem('theme')
+    const darkQuery = window.matchMedia('(prefers-color-scheme: dark)')
 
-    const getPreferredTheme = () => {
-        if (storedTheme) {
-            return storedTheme
-        }
+    // 'light', 'dark' or 'auto' (follow the system, default)
+    const getPreferredTheme = () => localStorage.getItem('theme') || 'auto'
 
-        return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-    }
-
-    const setTheme = function (theme) {
-        if (theme === 'auto' && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            document.documentElement.setAttribute('data-bs-theme', 'dark')
-        } else {
-            document.documentElement.setAttribute('data-bs-theme', theme)
-        }
+    const setTheme = theme => {
+        const resolved = theme === 'auto' ? (darkQuery.matches ? 'dark' : 'light') : theme
+        document.documentElement.setAttribute('data-bs-theme', resolved)
     }
 
     setTheme(getPreferredTheme())
@@ -40,10 +32,7 @@
         const activeThemeIcon = document.querySelector('i.theme-icon-active')
         const btnToActive = document.querySelector(`[data-bs-theme-value="${theme}"]`)
 
-        const classesOfActiveBtn = btnToActive.querySelector('i').classList;
-        const checkBoxofActive = btnToActive.querySelector('i + i')
-        
-        checkBoxofActive.style.display = "block !important";
+        const classesOfActiveBtn = btnToActive.querySelector('i').className
 
         document.querySelectorAll('[data-bs-theme-value]').forEach(element => {
             element.classList.remove('active')
@@ -52,12 +41,7 @@
 
         btnToActive.classList.add('active')
         btnToActive.setAttribute('aria-pressed', 'true')
-        activeThemeIcon.classList.forEach(element => {
-            if (element !== "theme-icon-active") {
-                activeThemeIcon.classList.remove(element);
-            }
-        })
-        activeThemeIcon.classList.add(...classesOfActiveBtn)
+        activeThemeIcon.className = `${classesOfActiveBtn} theme-icon-active`
         const themeSwitcherLabel = `${themeSwitcherText.textContent} (${btnToActive.dataset.bsThemeValue})`
         themeSwitcher.setAttribute('aria-label', themeSwitcherLabel)
 
@@ -66,11 +50,7 @@
         }
     }
 
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-        if (storedTheme !== 'light' || storedTheme !== 'dark') {
-            setTheme(getPreferredTheme())
-        }
-    })
+    darkQuery.addEventListener('change', () => setTheme(getPreferredTheme()))
 
     window.addEventListener('DOMContentLoaded', () => {
         showActiveTheme(getPreferredTheme())

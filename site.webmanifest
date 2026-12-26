@@ -24,7 +24,7 @@
         {
           "name": "Timestable",
           "short_name": "Timestable",
-          "description": "Reviewe your timestables",
+          "description": "Review your timestables",
           "url": "/toys/timestable.html?source=pwa",
           "icons": [{ "src": "/android-chrome-192x192.png", "sizes": "192x192" }]
         }

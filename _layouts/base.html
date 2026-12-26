@@ -4,9 +4,11 @@
     {% include head.html %}
     
   </head>
-  <body>
+  <body class="d-flex flex-column min-vh-100">
     {% include header.html %}
-    {{ content }}
+    <main>
+      {{ content }}
+    </main>
     {% include footer.html %}
     {% include scripts.html %}
 

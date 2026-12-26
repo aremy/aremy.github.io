@@ -8,19 +8,12 @@ layout: base
   }
 </style>
 
-<div class="container px-5 my-5">
+<div class="container my-5">
   {{ content }}
 
-  <div class="row my-5">
-    <div class="col-md-8 px-0">
-      <h1 class="display-4">Nothing</h1>
-      <p class="lead my-3">Exploring, learning, playing.</p>
-    </div>
-    <div class="col-md-4 px-0">
-      
-    </div>
-  </div>
-  <hr />
+  <h1 class="display-4">Nothing</h1>
+  <p class="lead my-3">Exploring, learning, playing.</p>
+  <hr class="my-4" />
   <div class="row row-cols-1 row-cols-lg-3 row-cols-md-2 g-4"> 
       {%- if site.posts.size > 0 -%}
         {%- if page.list_title -%}
@@ -32,12 +25,12 @@ layout: base
           <div class="card h-100">
             
             {% if post.image %}
-            <img src="{{ '/assets/img/'|append: post.image |append: '.webp'|relative_url }}" class="card-img-top rounded p-2" alt="">
+            <img src="{{ '/assets/img/'|append: post.image |append: '.webp'|relative_url }}" class="card-img-top p-2" alt="">
             {%endif %}
           
             <div class="card-body">
-              <h3 class="card-title"><a class="stretched-link text-reset link-underline link-underline-opacity-0" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h3>
-              <p class="card-text text-truncate">{{ post.excerpt }}</p>
+              <h2 class="card-title h3"><a class="stretched-link text-reset link-underline link-underline-opacity-0" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+              <p class="card-text">{{ post.excerpt | strip_html | strip }}</p>
             </div>
             <div class="card-footer">
               <p class="card-text"><small class="text-body-secondary">{{ post.date | date: date_format }}</small></p>

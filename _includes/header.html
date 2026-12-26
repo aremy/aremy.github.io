@@ -1,5 +1,5 @@
 <nav class="navbar navbar-expand-lg">
-    <div class="container-fluid">
+    <div class="container">
         <a class="navbar-brand" href="/">Nothing</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar"
             aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -9,10 +9,10 @@
 
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="true">Toys</a>
-                    <ul class="dropdown-menu dropdown-menu-end" data-bs-popper="static">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Toys</a>
+                    <ul class="dropdown-menu dropdown-menu-end">
                         {% for toy in site.toys %}
-                        <li><a class="dropdown-item" href="{{toy.url}}">{{toy.title}}</a></li>
+                        <li><a class="dropdown-item" href="{{ toy.url | relative_url }}">{{toy.title}}</a></li>
                         {%- endfor -%}
                     </ul>
                 </li>

@@ -1,209 +1,214 @@
-'use strict';
-
-var score = 0;
-
 const SUCCESS_POINTS = 1;
-const MISSED_POINTS = -3
-var autoredirect;
-var responseTimer;
+const MISSED_POINTS = -3;
+const NEXT_QUESTION_DELAY = 3000;
+const SIZE = 10;
 
-var size = 10;
-var results = Array(size).fill().map(() => Array(size).fill())
+/** solved[i][j] is true once (i + 1) x (j + 1) has been answered correctly */
+const solved = Array.from({ length: SIZE }, () => Array(SIZE).fill(false));
 
-function drawSummary() {
-    var c, r, resultTable;
-    resultTable = document.createElement('table');
-    resultTable.classList.add("table", "table-sm", "table-hover");
+let question = { first: 1, second: 1 };
+let elapsedSeconds = 0;
+let autoNext;
+let responseTimer;
 
-    r = resultTable.insertRow(0);
-    c = r.insertCell(0); // first cell of first row is empty
-    for (let i in [...Array(results.length).keys()]) {
-        c = r.insertCell(+i + 1);
-        c.innerHTML = +i + 1;
-    }
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
 
-    for (let i = 0; i < results.length; i++) {
-        r = resultTable.insertRow(i + 1);
-        c = r.insertCell(0);
-        c.innerHTML = +i + 1;
-        for (let j = 0; j < results[i].length; j++) {
-            c = r.insertCell(j + 1);
-            if (results[i][j] === "true") {
-                c.innerHTML = '<i class="bi bi-check text-success"></i>';
-            } else if (results[i][j] === "NA") {
-                c.innerHTML = '<i class="bi bi-slash text-info"></i>';
-            } else {
-                c.innerHTML = '<i class="bi bi-dash text-secondary"></i>';
-            }
+/**
+ * Random integer between 1 and max, both included
+ */
+export function getRandomInt(max) {
+    return Math.floor(Math.random() * max) + 1;
+}
+
+/**
+ * Is first x second part of the selected tables?
+ */
+export function isSelected(first, second, tables) {
+    return tables.includes(first) || tables.includes(second);
+}
+
+/**
+ * Pick the next multiplication among the selected tables: the ones not solved yet come first,
+ * and the same one is never asked twice in a row.
+ *
+ * @param {number[]} tables selected tables
+ * @param {boolean[][]} solvedGrid
+ * @param {{first: number, second: number}} [previous] last question asked
+ */
+export function pickQuestion(tables, solvedGrid, previous) {
+    const all = [];
+    solvedGrid.forEach((row, i) => row.forEach((done, j) => {
+        if (isSelected(i + 1, j + 1, tables)) {
+            all.push({ first: i + 1, second: j + 1, done });
         }
-
-    }
-    document.querySelector("#summary").innerHTML = ""
-    document.querySelector("#summary").appendChild(resultTable);
+    }));
+    const isNew = q => !previous || q.first !== previous.first || q.second !== previous.second;
+    const remaining = all.filter(q => !q.done);
+    const candidates = [remaining.filter(isNew), remaining, all.filter(isNew)].find(list => list.length > 0);
+    const { first, second } = candidates[getRandomInt(candidates.length) - 1];
+    return { first, second };
 }
 
-function getRandomInt(max) {
-    return Math.floor(Math.min(Math.random() * max + 1, max));
+function getSelectedTables() {
+    return $$("input[name='allowedTables[]']:checked").map(element => Number(element.value));
 }
 
-export { getRandomInt };
+function show(selector, visible) {
+    $$(selector).forEach(element => element.classList.toggle("d-none", !visible));
+}
 
-function updateScore(points) {
-    document.querySelector("#score").textContent = parseInt(document.querySelector("#score").textContent) + points
+function addToNumber(selector, value) {
+    $(selector).textContent = Number($(selector).textContent) + value;
+}
+
+/**
+ * Draw the grid of the multiplications solved so far
+ */
+function drawSummary() {
+    const tables = getSelectedTables();
+    const table = document.createElement("table");
+    table.classList.add("table", "table-sm", "table-hover", "mb-0");
+
+    const addHeader = (row, text, scope) => {
+        const th = document.createElement("th");
+        th.scope = scope;
+        th.textContent = text;
+        row.appendChild(th);
+    };
+
+    const header = table.createTHead().insertRow();
+    header.insertCell();
+    solved.forEach((_, i) => addHeader(header, i + 1, "col"));
+
+    const body = table.createTBody();
+    solved.forEach((line, i) => {
+        const row = body.insertRow();
+        addHeader(row, i + 1, "row");
+        line.forEach((done, j) => {
+            const icon = document.createElement("i");
+            icon.role = "img";
+            if (!isSelected(i + 1, j + 1, tables)) {
+                icon.className = "bi bi-slash text-info";
+                icon.ariaLabel = "non sélectionné";
+            } else if (done) {
+                icon.className = "bi bi-check text-success";
+                icon.ariaLabel = "réussi";
+            } else {
+                icon.className = "bi bi-dash text-secondary";
+                icon.ariaLabel = "à faire";
+            }
+            row.insertCell().appendChild(icon);
+        });
+    });
+    $("#summary").replaceChildren(table);
 }
 
 /**
  * Timer for the amount of time it takes to answer
  */
-function initTimer() {
-    document.getElementById('elapsedTime').innerHTML = 0;
-    clearInterval(responseTimer)
-    var start = Date.now();
-    responseTimer = setInterval(function () {
-        document.getElementById('elapsedTime').innerHTML = Math.floor((Date.now() - start) / 1000);
-    }, 1000);
-}
-
-
-/** 
- * Initialize the form - call after each correct answer
- */
-function initQuizz() {
-    // TODO: changing the selected boxes should be a bigger reset
-    var selectedTableCheckboxes = [...document.querySelectorAll("input[name='allowedTables[]']:checked")]
-    let selectedTables = selectedTableCheckboxes.reduce(function (a, c) { a.push(c.value); return a }, [])
-
-    for (let i = 0; i < results.length; i++) {
-        for (let j = 0; j < results[i].length; j++) {
-            if (!selectedTables.includes(String(i + 1)) && !selectedTables.includes(String(j + 1))) {
-                results[i][j] = "NA";
-            } else if (results[i][j] != "true") {
-                results[i][j] = undefined;
-            }
-        }
-    }
-
-    drawSummary();
-    // todo: first & second should be selected with a higher weight on the items which did not come up yet
-    // todo: highlight when each combination is done?
-    // todo: highlight the number of times each combination was tried
-    // option to just exclude number which already appeared?
-
-    var first = getRandomInt(size);
-    var second;
-    if (selectedTables.includes(String(first))) {
-        second = getRandomInt(size);
-    } else { // the first number was forbidden, so we constrain the second
-        let randomTableIndex = getRandomInt(selectedTables.length)
-        second = selectedTables[randomTableIndex - 1];
-    }
-    if (results[(+first - 1)][(+second - 1)] !== undefined) {
-        // todo: recompute. Even better, only use get values from the undefined indices
-    }
-
-    
-
-    initTimer();
-    clearTimeout(autoredirect);
-
-    // TODO: single parent class to condition visibile/hidden display?
-    document.querySelector("#validate").classList.replace("d-none", "d-block");
-    document.querySelector("#resultMissed").classList.replace("d-block", "d-none");
-    document.querySelector("#resultSuccess").classList.replace("d-block", "d-none");
-    document.querySelector("#elapsedTime").classList.replace("d-none", "d-block");
-
-    document.querySelector("#first").textContent = first;
-    document.querySelector("#second").textContent = second;
-    document.querySelector("#response").disabled = false;
-    document.querySelector("#response").focus();
+function startTimer() {
+    clearInterval(responseTimer);
+    const start = Date.now();
+    const update = () => {
+        elapsedSeconds = Math.floor((Date.now() - start) / 1000);
+        $("#elapsedTime").textContent = `${elapsedSeconds} s`;
+    };
+    update();
+    responseTimer = setInterval(update, 1000);
 }
 
 /**
- * What to do in case of correct answer
+ * Ask a new question
  */
-function correctAnswer() {
-    document.querySelectorAll(".hideIfCorrectAnswer").forEach(element => element.classList.replace("d-block", "d-none"))
-    document.querySelectorAll(".showIfCorrectAnswer").forEach(element => element.classList.replace("d-none", "d-block"))
-    document.querySelector("#response").disabled = true;
-    updateScore(SUCCESS_POINTS)
-    document.querySelector("#reset").focus();
-    document.querySelector("#elapsedTime").classList.replace("d-block", "d-none");
-    autoredirect = setTimeout(() => {
-        initQuizz()
-    }, "3000");
-}
+function nextQuestion() {
+    clearTimeout(autoNext);
+    question = pickQuestion(getSelectedTables(), solved, question);
+    $("#first").textContent = question.first;
+    $("#second").textContent = question.second;
 
-/**
- * What to do in case of wrong answer
- * 
- * @param {number} responseValue 
- */
-function wrongAnswer(responseValue) {
-    document.querySelector("#wrongValue").textContent = responseValue;
-    document.querySelectorAll(".showIfWrongAnswer").forEach(element => element.classList.replace("d-none", "d-block"))
-    updateScore(MISSED_POINTS)
-    // TODO: store all results instead
-    document.querySelector("#errorCount").textContent = parseInt(document.querySelector("#errorCount").textContent) + 1
-    document.querySelector("#errorLog").classList.replace("d-none", "d-block");
-    document.querySelector("#noErrors").classList.replace("d-block", "d-none");
-}
+    show(".hideIfCorrectAnswer", true);
+    show(".showIfCorrectAnswer", false);
+    show("#resultMissed", false);
 
-/**
- * Update the form and result display according to the provided answer
- * 
- * @param {number} responseValue 
- * @param {number} expectedResult 
- * @returns 
- */
-function checkAnswer(responseValue, expectedResult) {
-    if (responseValue === "") return;
-    let questionLog = document.querySelector("#log div");
-    if (questionLog.childElementCount === 0) {
-        document.querySelectorAll(".answersLog").forEach(element => element.classList.replace("d-none", "d-block"));
-    }
-    const newEntry = document.createElement("div");
-    const textContent = document.createTextNode(document.querySelector("#question").textContent + " (" + document.querySelector("#elapsedTime").textContent + "s)");
-    newEntry.appendChild(textContent);
-
-    if (expectedResult == responseValue) {
-        newEntry.classList.add("text-success-emphasis");
-
-        let first = document.querySelector("#first").textContent
-        results[(+first - 1)][(+document.querySelector("#second").textContent) - 1] = "true";
-        drawSummary()
-        correctAnswer();
-    } else {
-        newEntry.classList.add("text-danger-emphasis");
-        wrongAnswer(responseValue);
-    }
-    questionLog.prepend(newEntry)
-}
-
-/**
- * Called upon page loaded
- */
-function init() {
-    initQuizz();
-    //var selectedTableCheckboxes = [...document.querySelectorAll("input[name='allowedTables[]']")]
-    [...document.querySelectorAll("input[name='allowedTables[]']")].forEach(element => element.addEventListener("click", initQuizz))
-
-    /*document.querySelector("#timestable").addEventListener("reset", function (event) {
-        initQuizz();
-    });*/
-    document.querySelector("#timestable").addEventListener("submit", function (event) {
-        event.preventDefault();
-        let expectedResult = document.querySelector("#first").textContent * document.querySelector("#second").textContent
-        let response = document.querySelector("input[name='response']");
-        checkAnswer(response.value, expectedResult);
-        response.value = "";
+    const response = $("#response");
+    response.value = "";
+    response.disabled = false;
+    // the options panel keeps the focus while it is open
+    if (!$("#toolbar").classList.contains("show")) {
         response.focus();
-    });
-    document.querySelector("#timestable").addEventListener("reset", function (event) {
-        initQuizz();
-    });
-
+    }
+    drawSummary();
+    startTimer();
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-    init()
-});
+function correctAnswer() {
+    clearInterval(responseTimer);
+    solved[question.first - 1][question.second - 1] = true;
+    drawSummary();
+    $("#response").disabled = true;
+    show(".hideIfCorrectAnswer", false);
+    show(".showIfCorrectAnswer", true);
+    addToNumber("#score", SUCCESS_POINTS);
+    $("#reset").focus();
+    autoNext = setTimeout(nextQuestion, NEXT_QUESTION_DELAY);
+}
+
+function wrongAnswer(value) {
+    $("#wrongValue").textContent = value;
+    show("#resultMissed", true);
+    show("#errorLog", true);
+    show("#noErrors", false);
+    addToNumber("#score", MISSED_POINTS);
+    addToNumber("#errorCount", 1);
+}
+
+function logAnswer(value, isCorrect) {
+    const entry = document.createElement("div");
+    entry.className = isCorrect ? "text-success-emphasis" : "text-danger-emphasis";
+    entry.textContent = `${question.first} × ${question.second} ${isCorrect ? "=" : "≠"} ${value} (${elapsedSeconds} s)`;
+    $("#log .card").prepend(entry);
+    show(".answersLog", true);
+}
+
+function init() {
+    const tableCheckboxes = $$("input[name='allowedTables[]']");
+    tableCheckboxes.forEach(checkbox => checkbox.addEventListener("change", () => {
+        // at least one table is needed to ask a question
+        if (getSelectedTables().length === 0) {
+            checkbox.checked = true;
+            return;
+        }
+        nextQuestion();
+    }));
+
+    $("#timestable").addEventListener("submit", event => {
+        event.preventDefault();
+        const response = $("#response");
+        if (response.value === "" || response.disabled) return;
+
+        const value = Number(response.value);
+        const isCorrect = value === question.first * question.second;
+        logAnswer(value, isCorrect);
+        response.value = "";
+        if (isCorrect) {
+            correctAnswer();
+        } else {
+            wrongAnswer(value);
+            response.focus();
+        }
+    });
+    $("#reset").addEventListener("click", nextQuestion);
+
+    // Back from the options: resume typing, once Bootstrap has restored the focus on its toggle
+    $("#toolbar").addEventListener("hidden.bs.offcanvas", () => setTimeout(() => {
+        if (!$("#response").disabled) {
+            startTimer();
+            $("#response").focus();
+        }
+    }));
+
+    nextQuestion();
+}
+
+document.addEventListener("DOMContentLoaded", init);

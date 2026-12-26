@@ -1,19 +1,14 @@
-<div class="container">
-    <footer class="d-flex flex-wrap justify-content-between align-items-center py-3 my-4 border-top">
-        <div class="col-md-4 d-flex align-items-center">
-            <a href="/" class="mb-3 me-2 mb-md-0 text-body-secondary text-decoration-none lh-1">
-                {% avatar aremy %}
-            </a>
-            <span class="mb-3 mb-md-0 text-body-secondary">&copy; <time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: '%Y' }}</time></span>
+<footer class="container mt-auto">
+    <div class="d-flex justify-content-between align-items-center py-3 mt-4 border-top">
+        <div class="d-flex align-items-center text-body-secondary">
+            <a href="/" class="me-2 lh-1" aria-label="Home">{% avatar aremy %}</a>
+            <span>&copy; <time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: '%Y' }}</time></span>
         </div>
-        
-        <ul class="nav col-md-4 justify-content-end list-unstyled d-flex">
-            <li class="ms-3"><a class="text-body-secondary" href="#"><i class="bi bi-twitter"></i></a></li>
-            <li class="ms-3"><a class="text-body-secondary" href="#"><i class="bi bi-instagram"></i></a></li>
-            <li class="ms-3"><a class="text-body-secondary" href="#"><i class="bi bi-facebook"></i></a></li>
-            <li class="ms-3"><a class="text-body-secondary" href="#"><i class="bi bi-linkedin"></i></a></li>
-            <li class="ms-3"><a class="text-body-secondary" rel="me" href="https://fosstodon.org/@aremy"><i class="bi bi-mastodon"></i></a></li>
-        </ul>
-    </footer>
-</div>
 
+        <ul class="nav list-unstyled">
+            <li class="ms-3"><a class="text-body-secondary" href="https://github.com/{{ site.github_username }}" aria-label="GitHub"><i class="bi bi-github"></i></a></li>
+            <li class="ms-3"><a class="text-body-secondary" href="https://twitter.com/{{ site.twitter.username }}" aria-label="Twitter"><i class="bi bi-twitter"></i></a></li>
+            <li class="ms-3"><a class="text-body-secondary" rel="me" href="https://fosstodon.org/@aremy" aria-label="Mastodon"><i class="bi bi-mastodon"></i></a></li>
+        </ul>
+    </div>
+</footer>

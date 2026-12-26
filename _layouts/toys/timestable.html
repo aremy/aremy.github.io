@@ -4,18 +4,12 @@ layout: base_toys
 
 <div class="offcanvas offcanvas-end" tabindex="-1" id="toolbar" aria-labelledby="offcanvasLabel">
     <div class="offcanvas-header">
-        <h5 class="offcanvas-title" id="offcanvasLabel">Table de Multiplication</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        <h5 class="offcanvas-title" id="offcanvasLabel">Tables de multiplication</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Fermer"></button>
     </div>
     <div class="offcanvas-body d-flex flex-column">
-        <div class="form-check mb-3 d-none"> <!-- later maybe; also: take time into account in the score, have a max response time -->
-            <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault" checked disabled>
-            <label class="form-check-label" for="flexCheckDefault">
-                Ordre Aléatoire
-            </label>
-        </div>
-        Générer des questions pour les tables de:
-        <div class="btn-group mb-3" role="group" aria-label="Tables de Multiplication à activer">
+        <p class="mb-2">Générer des questions pour les tables de:</p>
+        <div class="btn-group mb-4" role="group" aria-label="Tables de multiplication à activer">
             <input type="checkbox" class="btn-check" id="btncheck1" autocomplete="off" name="allowedTables[]" value="1"
                 checked>
             <label class="btn btn-outline-primary" for="btncheck1">1</label>
@@ -56,8 +50,8 @@ layout: base_toys
                 value="10" checked>
             <label class="btn btn-outline-primary" for="btncheck10">10</label>
         </div>
-        <div class="form-check">
-            <input class="form-check-input" type="checkbox" value="" data-bs-toggle="collapse" href="#summary" id="displaySummaryCheckbox">
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" value="" data-bs-toggle="collapse" data-bs-target="#summary" autocomplete="off" id="displaySummaryCheckbox">
             <label class="form-check-label" for="displaySummaryCheckbox">
                 Afficher carte des résultats
             </label>
@@ -75,48 +69,42 @@ layout: base_toys
     </div>
 </div>
 
-<div class="container text-center py-5 my-5">
+<div class="container text-center py-5">
+    <h1 class="visually-hidden">Tables de multiplication</h1>
     <div class="row">
         <div class="col-md-8 offset-md-2">
-            <form id="timestable" class="question">
-                <div class="mb-3">
-                    <div class="lead display-5 py-5 fw-bold" id="question"><span id="first"></span> x <span
-                            id="second"></span></div>
-                    <div class="py-3">
-                        <input id="response" type="number" step="1" name="response" value="" autofocus
-                            autocomplete="off" placeholder="Réponse" />
-                    </div>
-                    <small class="text-muted d-block hideIfCorrectAnswer" id="elapsedTime">0</small>
+            <form id="timestable" class="question" autocomplete="off">
+                <div class="display-5 fw-bold py-4" id="question" aria-live="polite">
+                    <span id="first"></span> × <span id="second"></span>
                 </div>
-                <div>
-                    <input class="btn btn-primary mx-auto d-none hideIfCorrectAnswer" type="submit" id="validate" value="Vérifier" />
-                    <div id="resultSuccess" class="d-none showIfCorrectAnswer">
-                        <div id="success" class="mb-3"><span class="text-success-emphasis">Bravo!</span> 😄</div>
-                        <input class="btn btn-secondary btn-sm" type="reset" id="reset"
-                            value="Nouvelle Multiplication" />
+                <input id="response" class="form-control form-control-lg text-center mx-auto" type="number" step="1"
+                    inputmode="numeric" name="response" autofocus placeholder="Réponse" aria-label="Réponse" />
+                <div class="toy-feedback pt-3">
+                    <small class="text-body-secondary d-block mb-3 hideIfCorrectAnswer" id="elapsedTime">0 s</small>
+                    <input class="btn btn-primary hideIfCorrectAnswer" type="submit" id="validate" value="Vérifier" />
+                    <div aria-live="polite">
+                        <div id="resultSuccess" class="d-none showIfCorrectAnswer">
+                            <div class="mb-3"><span class="text-success-emphasis">Bravo!</span> 😄</div>
+                            <button class="btn btn-secondary" type="button" id="reset">Nouvelle multiplication</button>
+                        </div>
+                        <div id="resultMissed" class="d-none text-danger-emphasis pt-3 hideIfCorrectAnswer">
+                            Non! ce n'est pas <span id="wrongValue"></span> ☹
+                        </div>
                     </div>
-                    <div id="resultMissed" class="d-none text-danger-emphasis hideIfCorrectAnswer showIfWrongAnswer">Non! ce n'est pas <span
-                            id="wrongValue"></span> ☹
-                    </div>
-
                 </div>
             </form>
         </div>
-        <div class="col-md-2">
-            Score: <span class="fw-bold" id="score">0</span>
-            <div id="noErrors" class="d-block">Aucune erreur!</div>
-            <div class="d-none answersLog showIfWrongAnswer">
-                
-                <div id="errorLog" class="text-danger-emphasis d-none"><span id="errorCount">0</span> erreur(s)</div>
-            </div>
-            <a class="d-block link-secondary link-underline link-underline-opacity-0" data-bs-toggle="offcanvas"
-                href="#toolbar" role="button" aria-controls="offcanvasExample">
+        <div class="col-md-2 pt-md-4">
+            <div>Score: <span class="fw-bold" id="score">0</span></div>
+            <div id="noErrors">Aucune erreur!</div>
+            <div id="errorLog" class="text-danger-emphasis d-none"><span id="errorCount">0</span> erreur(s)</div>
+            <button class="btn btn-link link-secondary link-underline-opacity-0 p-0" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#toolbar" aria-controls="toolbar">
                 options
-            </a>
-
+            </button>
         </div>
     </div>
-    <div class="row">
+    <div class="row mt-4">
         <div class="col">
             <div id="summary" class="collapse"></div>
         </div>

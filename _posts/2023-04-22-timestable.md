@@ -6,7 +6,7 @@ categories: [javascript,toy]
 image: board
 ---
 
-A toy to help learn/rehearse multipliation tables
+A toy to help learn/rehearse multiplication tables
 
 <a href="{{ site.baseurl }}{% link _toys/timestable.md %}">Timestable</a>
 
