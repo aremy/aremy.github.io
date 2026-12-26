@@ -1,7 +1,7 @@
 {
   "type": "module",
   "devDependencies": {
-    "@babel/plugin-transform-modules-commonjs": "^7.29.17",
+    "@babel/plugin-transform-modules-commonjs": "^8.1.5",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2"
   },
