@@ -76,6 +76,9 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules/
+  - package.json
+  - package-lock.json
+  - assets/js/timestable.test.js
 
 #defaults:
 #  - scope:

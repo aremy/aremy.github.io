@@ -32,10 +32,9 @@ group :jekyll_plugins do
    gem "jekyll-titles-from-headings"
 end
 
-# Windows does not include zoneinfo files, so bundle the tzinfo-data gem
+# Ruby 3+ no longer bundles webrick, which `jekyll serve` needs
+gem "webrick", ">= 1.8.2"
 
-if (Gem.win_platform?)
-   gem 'tzinfo-data', platforms: [:mingw, :mswin, :x64_mingw, :jruby]
-   gem 'wdm', '>= 0.1.0' if Gem.win_platform?
-   gem "webrick", ">= 1.8"
-end
+# Windows does not include zoneinfo files, so bundle the tzinfo-data gem
+gem "tzinfo-data", platforms: [:windows, :jruby]
+gem "wdm", ">= 0.1.0", platforms: [:windows]
