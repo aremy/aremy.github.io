@@ -1,9 +1,8 @@
 ---
-# You don't need to edit this file, it's empty on purpose.
-# Edit theme's home layout instead if you wanna make some changes
-# See: https://jekyllrb.com/docs/themes/#overriding-theme-defaults
-layout: toys/timestable
+# The game moved to Cartable: this old address only redirects there.
+layout: redirect
 lang: fr
 title: Cartable
 link: https://aremy.github.io/cartable/
+sitemap: false
 ---

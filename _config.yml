@@ -22,7 +22,8 @@ url: "https://aremy.github.io" # the base hostname & protocol for your site, e.g
 lang: en
 
 github_username:  aremy
-googletag: G-VG0DMQCCRQ
+# Google Analytics stream shared by all the sites of aremy.github.io: the path tells them apart
+googletag: G-J273SWPCGX
 
 author:
   name: aremy

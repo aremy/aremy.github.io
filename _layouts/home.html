@@ -29,7 +29,7 @@ layout: base
             {%endif %}
           
             <div class="card-body">
-              <h2 class="card-title h3"><a class="stretched-link text-reset link-underline link-underline-opacity-0" href="{{ post.link | default: post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+              <h2 class="card-title h3"><a class="stretched-link text-reset link-underline link-underline-opacity-0" href="{{ post.link | default: post.url | relative_url }}"{% if post.link %} data-project="{{ post.link | split: '/' | last }}"{% endif %}>{{ post.title | escape }}</a></h2>
               <p class="card-text">{{ post.excerpt | strip_html | strip }}</p>
             </div>
             <div class="card-footer">

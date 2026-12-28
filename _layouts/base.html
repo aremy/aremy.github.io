@@ -11,6 +11,8 @@
     </main>
     {% include footer.html %}
     {% include scripts.html %}
+    {%- comment %} The policy of the mobile apps promises no cookies: no measurement on that page {% endcomment %}
+    {% unless page.layout == "privacy-policy" %}{% include audience.html %}{% endunless %}
 
   </body>
 </html>

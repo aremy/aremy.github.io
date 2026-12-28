@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>{{ page.title | escape }}</title>
+    <link rel="canonical" href="{{ page.link }}">
+    <meta http-equiv="refresh" content="0; url={{ page.link }}">
+  </head>
+  <body>
+    <a href="{{ page.link }}">{{ page.title | escape }}</a>
+  </body>
+</html>

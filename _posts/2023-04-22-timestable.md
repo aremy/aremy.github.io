@@ -1,23 +1,13 @@
 ---
-#layout: post
-title:  "A toy for Reviewing Multiplication Tables"
-#date:   2019-12-09 14:54:54 +0100
-categories: [javascript,toy]
-image: board
+# The home page card opens Cartable directly, and the old address of this post redirects there.
+layout: redirect
+title: "Cartable, Maths Practice Through Play"
+date: 2026-12-26
+permalink: /javascript/toy/2023/04/22/timestable.html
+categories: [javascript, toy]
+image: cartable
+link: https://aremy.github.io/cartable/
+sitemap: false
 ---
 
-A toy to help learn/rehearse multiplication tables
-
-<a href="{{ site.baseurl }}{% link _toys/timestable.md %}">Timestable</a>
-
-simple form
-
-adding a score
-
-adding timer
-
-logging the errors
-
-adding tests
-
-Update: the toy has grown into its own site, <a href="https://aremy.github.io/cartable/en/">Cartable</a>, with addition, subtraction, division and fractions.
+Free tools for children to practise times tables, addition, subtraction, division and fractions. No account, no advertising. In French and English.

@@ -1,0 +1,10 @@
+<section id="cookies" class="fixed-bottom bg-body-tertiary border-top" aria-label="Audience measurement" hidden>
+  <div class="container py-3 d-md-flex align-items-center justify-content-between">
+    <p class="mb-3 mb-md-0 me-md-4">May Google Analytics set cookies to count visits? No advertising, and the site works the same if you decline. <a href="{{ '/cookies/' | relative_url }}">Learn more</a></p>
+    <div class="d-flex gap-2 flex-shrink-0">
+      <button type="button" class="btn btn-outline-secondary" data-choice="no">Decline</button>
+      <button type="button" class="btn btn-outline-secondary" data-choice="yes">Accept</button>
+    </div>
+  </div>
+</section>
+<script src="{{ '/assets/js/audience.js' | relative_url }}" data-id="{{ site.googletag }}" defer></script>

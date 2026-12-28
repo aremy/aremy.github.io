@@ -12,7 +12,7 @@
                     <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Toys</a>
                     <ul class="dropdown-menu dropdown-menu-end">
                         {% for toy in site.toys %}
-                        <li><a class="dropdown-item" href="{{ toy.link | default: toy.url | relative_url }}">{{toy.title}}</a></li>
+                        <li><a class="dropdown-item" href="{{ toy.link | default: toy.url | relative_url }}"{% if toy.link %} data-project="{{ toy.link | split: '/' | last }}"{% endif %}>{{toy.title}}</a></li>
                         {%- endfor -%}
                     </ul>
                 </li>
