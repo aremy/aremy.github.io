@@ -19,14 +19,20 @@
 
   function gtag() { window.dataLayer.push(arguments) } // Google expects `arguments`, not an array
 
+  // The home page sends French browsers to /fr/ and passes the site they come from in the address.
+  let from = ''
+  try { from = document.referrer ? new URL(document.referrer).origin + '/' : '' } catch { /* unreadable */ }
+  if (location.hash.startsWith('#from=')) {
+    try { from = new URL(decodeURIComponent(location.hash.slice(6))).origin + '/' } catch { /* unreadable */ }
+    history.replaceState(null, '', location.pathname + location.search)
+  }
+
   let started = false
   function begin() {
     window[`ga-disable-${ID}`] = false
     if (started) return
     started = true
     window.dataLayer = window.dataLayer || []
-    let from = ''
-    try { from = document.referrer ? new URL(document.referrer).origin + '/' : '' } catch { /* unreadable */ }
     gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' })
     // Before 'js': Google's script starts there and ignores what is set later.
     gtag('set', { page_location: location.origin + location.pathname + location.search, page_referrer: from, send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: THIRTEEN_MONTHS, cookie_update: false })

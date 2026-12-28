@@ -1,0 +1,21 @@
+{%- comment -%}
+Sets, for the layouts and the other includes:
+  lang, t      language of the page and its texts (_data/i18n.yml)
+  other        the other language
+  alternate    address of the same page in the other language, if there is one
+  projects     posts of this language: English ones in _posts, French ones in _fr, matched by "ref"
+{%- endcomment -%}
+{%- assign lang = page.lang | default: site.lang -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == "fr" -%}
+  {%- assign other = "en" -%}{%- assign home = "/fr/" -%}{%- assign other_home = "/" -%}
+  {%- assign projects = site.fr | sort: "date" | reverse -%}{%- assign others = site.posts -%}
+{%- else -%}
+  {%- assign other = "fr" -%}{%- assign home = "/" -%}{%- assign other_home = "/fr/" -%}
+  {%- assign projects = site.posts -%}{%- assign others = site.fr -%}
+{%- endif -%}
+{%- assign alternate = page.alt -%}
+{%- if page.ref -%}
+  {%- assign twin = others | where: "ref", page.ref | first -%}
+  {%- if twin -%}{%- assign alternate = twin.url -%}{%- endif -%}
+{%- endif -%}

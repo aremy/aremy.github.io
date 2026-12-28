@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex">
     <title>{{ page.title | escape }}</title>
-    <link rel="canonical" href="{{ page.link }}">
-    <meta http-equiv="refresh" content="0; url={{ page.link }}">
+    <link rel="canonical" href="{{ page.link | relative_url }}">
+    <meta http-equiv="refresh" content="0; url={{ page.link | relative_url }}">
   </head>
   <body>
-    <a href="{{ page.link }}">{{ page.title | escape }}</a>
+    <a href="{{ page.link | relative_url }}">{{ page.title | escape }}</a>
   </body>
 </html>

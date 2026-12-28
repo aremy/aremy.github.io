@@ -1,13 +1,14 @@
 ---
 layout: base
 ---
+{%- include lang.html %}
 
 <article class="container my-5 post" itemscope itemtype="http://schema.org/BlogPosting">
 
   <header class="post-header mb-4">
     <h1 class="post-title" itemprop="name headline">{{ page.title | escape }}</h1>
     <p class="post-meta text-body-secondary">
-      {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
+      {%- assign date_format = t.date -%}
       <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
         {{ page.date | date: date_format }}
       </time>
@@ -27,6 +28,10 @@ layout: base
       {%- endif -%}</p>
   </header>
 
+  {% if page.link %}
+  <a href="{{ page.link }}" data-project="{{ page.project }}" tabindex="-1" aria-hidden="true"><img class="img-fluid rounded border" src="{{ page.image | relative_url }}" alt="" width="720"></a>
+  <p class="my-4"><a class="btn btn-primary btn-lg" href="{{ page.link }}" data-project="{{ page.project }}">{{ t.open }} {{ page.app }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p>
+  {% endif %}
   <div class="post-content e-content" itemprop="articleBody">
     {{ content }}
   </div>

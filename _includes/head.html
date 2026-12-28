@@ -12,6 +12,26 @@
 {%- seo -%}
 {%- feed_meta -%}
 
+{% if alternate %}
+<link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absolute_url }}">
+<link rel="alternate" hreflang="{{ other }}" href="{{ alternate | absolute_url }}">
+{% endif %}
+{% if page.url == "/" %}
+<link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+<script>
+  // Language already chosen with the flag, otherwise the browser's first one among ours.
+  (() => {
+    let lang
+    try { lang = localStorage.getItem('lang') } catch { /* blocked */ }
+    lang ||= navigator.languages.map((l) => l.slice(0, 2)).find((l) => l === 'fr' || l === 'en')
+    if (lang !== 'fr') return
+    // The redirection hides where the visitor comes from: audience.js reads it back from the address.
+    const from = document.referrer && new URL(document.referrer).origin
+    location.replace('/fr/' + location.search + (from && from !== location.origin ? '#from=' + encodeURIComponent(from) : ''))
+  })()
+</script>
+{% endif %}
+
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">

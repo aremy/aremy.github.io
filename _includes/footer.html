@@ -1,9 +1,9 @@
 <footer class="container mt-auto">
     <div class="d-flex justify-content-between align-items-center py-3 mt-4 border-top">
         <div class="d-flex align-items-center text-body-secondary">
-            <a href="/" class="me-2 lh-1" aria-label="Home">{% avatar aremy %}</a>
+            <a href="{{ home }}" class="me-2 lh-1" aria-label="{{ t.home }}">{% avatar aremy %}</a>
             <span>&copy; <time datetime="{{ site.time | date_to_xmlschema }}">{{ site.time | date: '%Y' }}</time></span>
-            <a class="ms-3 text-reset" href="{{ '/cookies/' | relative_url }}">Cookies</a>
+            <a class="ms-3 text-reset" href="{{ home }}cookies/">Cookies</a>
         </div>
 
         <ul class="nav list-unstyled">

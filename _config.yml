@@ -65,9 +65,19 @@ plugins:
 paginate: 1
 paginate_path: "/blog/page:num/"
 
+# French versions of the posts, matched to the English ones by "ref"
 collections:
-  toys:
+  fr:
     output: true
+    permalink: /fr/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: fr
+    values:
+      layout: post
+      lang: fr
 
 sass:
   sass_dir: _sass
@@ -77,9 +87,3 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - node_modules/
-
-#defaults:
-#  - scope:
-#      path: ""
-#    values:
-#      image: /assets/images/default-card.png
