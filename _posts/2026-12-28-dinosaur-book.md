@@ -10,6 +10,7 @@ categories: [dinosaurs, book]
 #image:
 ref: dinosaur-book
 app: Dinosaurs
+action: Read the book
 project: dinosaur-book
 link: https://aremy.github.io/dinosaur-book/
 ---

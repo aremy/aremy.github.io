@@ -5,8 +5,9 @@ date: 2026-12-28
 image: /assets/img/saturn.webp
 ref: solar-system-book
 app: "Le Système solaire"
-project: solar-system-book
-link: https://aremy.github.io/solar-system-book/
+action: Lire le livre
+project: solar-system
+link: https://aremy.github.io/solar-system/
 ---
 
 Ce livre illustré part du Soleil et voyage jusqu'aux confins du Système solaire. Il est gratuit et se lit dans le navigateur.

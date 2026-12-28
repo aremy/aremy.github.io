@@ -30,7 +30,7 @@ layout: base
 
   {% if page.link %}
   <a href="{{ page.link }}" data-project="{{ page.project }}" tabindex="-1" aria-hidden="true"><img class="img-fluid rounded border" src="{{ page.image | relative_url }}" alt="" width="720"></a>
-  <p class="my-4"><a class="btn btn-primary btn-lg" href="{{ page.link }}" data-project="{{ page.project }}">{{ t.open }} {{ page.app }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a></p>
+  <p class="my-4"><a class="btn btn-project" href="{{ page.link }}" data-project="{{ page.project }}">{% if page.action %}{{ page.action }}{% else %}{{ t.open }} {{ page.app }}{% endif %} <i class="bi bi-arrow-right ms-2 d-inline-block" aria-hidden="true"></i></a></p>
   {% endif %}
   <div class="post-content e-content" itemprop="articleBody">
     {{ content }}

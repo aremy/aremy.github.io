@@ -7,8 +7,9 @@ categories: [astronomy, book]
 image: /assets/img/saturn.webp
 ref: solar-system-book
 app: "The Solar System"
-project: solar-system-book
-link: https://aremy.github.io/solar-system-book/
+action: Read the book
+project: solar-system
+link: https://aremy.github.io/solar-system/
 ---
 
 This illustrated book travels outwards from the Sun to the edge of the Solar System. It is free, reads in the browser, and is written in French.
