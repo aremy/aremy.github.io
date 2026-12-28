@@ -59,10 +59,10 @@
   document.addEventListener('click', (e) => {
     const a = e.target.closest?.('a[href]')
     if (choice !== 'yes' || !a || !/^https?:$/.test(a.protocol)) return
-    if (a.dataset.project) gtag('event', 'projet_ouvert', { projet: a.dataset.project })
+    if (a.dataset.project) gtag('event', 'project_opened', { project: a.dataset.project })
     else if (a.hostname !== location.hostname) {
       e.stopImmediatePropagation()
-      gtag('event', 'source_consultee', { site: a.hostname })
+      gtag('event', 'external_link_opened', { external_site: a.hostname })
     }
   }, true)
 
