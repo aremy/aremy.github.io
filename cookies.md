@@ -17,4 +17,4 @@ Your choices of language and theme also stay in your browser, and are never sent
 
 The other projects on this address ask for their own agreement.
 
-<button type="button" id="manage-cookies" class="btn btn-outline-secondary" hidden>Change my choice</button>
+<button type="button" id="manage-cookies" class="btn btn-outline-secondary text-body" hidden>Change my choice</button>

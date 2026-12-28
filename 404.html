@@ -5,7 +5,42 @@ permalink: /404.html
 # No consent question here: the page exists in one address for both languages.
 quiet: true
 ---
-{%- comment -%} GitHub Pages serves this page for every unknown address, in both languages. {%- endcomment -%}
+{%- comment -%}
+GitHub Pages serves this page for every unknown address. It is written in English, and the script
+puts the French texts in their place. Its styles are here, so that they never lag behind in a cache.
+{%- endcomment -%}
+{%- assign en = site.data.i18n.en.nothing -%}{%- assign fr = site.data.i18n.fr.nothing -%}
+<style>
+  .nothing { --cyan: #00e5ff; --magenta: #ff2bd6; min-height: 65vh; }
+  .glitch { position: relative; font: 700 clamp(6.5rem, 36vw, 17rem)/1 var(--bs-font-monospace); letter-spacing: -.05em; }
+  .glitch::before, .glitch::after { content: attr(data-text); content: attr(data-text) / ""; position: absolute; inset: 0; z-index: -1; }
+  .glitch::before { color: var(--cyan); transform: translate(-.025em, .01em); }
+  .glitch::after { color: var(--magenta); transform: translate(.025em, -.01em); }
+  .neon { width: 6rem; height: 2px; background: linear-gradient(90deg, var(--cyan), var(--magenta)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .glitch { animation: slice 5s steps(1) infinite; }
+    .glitch::before { animation: shift 5s steps(1) infinite; }
+    .glitch::after { animation: shift 5s steps(1) infinite reverse; }
+  }
+  @keyframes slice {
+    0%, 94%, 100% { transform: none; }
+    95% { transform: translateX(-.02em) skewX(-4deg); }
+    97% { transform: translateX(.02em) skewX(3deg); }
+  }
+  @keyframes shift {
+    93% { transform: translate(-.08em, .02em); clip-path: inset(15% 0 55% 0); }
+    95% { transform: translate(.09em, 0); clip-path: inset(60% 0 12% 0); }
+    97% { transform: translate(-.05em, -.02em); clip-path: inset(38% 0 40% 0); }
+  }
+</style>
+
+<div class="container nothing d-flex flex-column align-items-center justify-content-center text-center py-5">
+  <h1 class="glitch mb-4" data-text="404">404</h1>
+  <div class="neon mb-4"></div>
+  <p class="lead mb-4" id="nothing-lead">{{ en.lead }}</p>
+  <a class="btn btn-project" id="nothing-back" href="/">{{ en.back }}</a>
+</div>
+
 <script>
   (() => {
     // Addresses that moved
@@ -16,54 +51,16 @@ quiet: true
     try { lang = localStorage.getItem('lang') } catch { /* blocked */ }
     if (location.pathname.startsWith('/fr/')) lang = 'fr'
     lang ||= navigator.languages.map((l) => l.slice(0, 2)).find((l) => l === 'fr' || l === 'en')
-    if (lang === 'fr') document.documentElement.lang = 'fr'
-  })()
-</script>
+    if (lang !== 'fr') return
 
-<div class="container my-5 nothing">
-  <p class="font-monospace text-body-secondary mb-2">404 <span id="nothing-comment" aria-hidden="true"></span></p>
-  <h1 class="display-1 mb-4"><span class="visually-hidden">Nothing</span><span id="nothing-word" aria-hidden="true">Nothing</span><span class="cursor" aria-hidden="true"></span></h1>
-
-  {% for l in site.data.i18n %}{% assign code = l[0] %}{% assign n = l[1].nothing %}
-  <div lang="{{ code }}">
-    <p class="lead">{{ n.lead }}</p>
-    <pre class="border rounded p-3 my-4 bg-body-tertiary"><span class="text-body-secondary">$</span> ls <span data-path>?</span>
-<span class="text-body-secondary">ls: <span data-path>?</span>: {{ n.missing }}</span>
-<span class="text-body-secondary">$</span> cat /dev/null
-<span class="text-body-secondary">$</span> <span class="cursor" aria-hidden="true"></span></pre>
-    <a class="btn btn-project" href="{% if code == 'fr' %}/fr/{% else %}/{% endif %}">{{ n.back }} <i class="bi bi-arrow-right ms-2 d-inline-block" aria-hidden="true"></i></a>
-  </div>
-  {% endfor %}
-</div>
-
-<script>
-  (() => {
-    let path = location.pathname
-    try { path = decodeURI(path) } catch { /* shown as it is */ }
-    document.querySelectorAll('[data-path]').forEach((e) => { e.textContent = path })
-
+    document.documentElement.lang = 'fr'
+    document.querySelector('#nothing-lead').textContent = {{ fr.lead | jsonify }}
+    Object.assign(document.querySelector('#nothing-back'), { textContent: {{ fr.back | jsonify }}, href: '/fr/' })
+    document.querySelector('.navbar-brand').href = '/fr/'
     // The menu is in English: in French, the switch must offer the other language.
-    if (document.documentElement.lang === 'fr') {
-      const label = 'Switch to English'
-      const link = document.querySelector('#switch-lang')
-      Object.assign(link, { href: '/', hreflang: 'en', title: label, ariaLabel: label })
-      link.dataset.lang = 'en'
-      document.querySelector('.navbar-brand').href = '/fr/'
-    }
-
-    // Nothing, in every language. One round, then it stops.
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const words = [['null', 'Java'], ['None', 'Python'], ['nil', 'Ruby'], ['undefined', 'JavaScript'], ['void', 'C'], ['()', 'Rust'], ['NULL', 'SQL'], ['∅', 'maths'], ['Nothing', 'Scala']]
-    const word = document.querySelector('#nothing-word'), comment = document.querySelector('#nothing-comment')
-    const wait = (ms) => new Promise((r) => setTimeout(r, ms))
-    ;(async () => {
-      await wait(1800)
-      for (const [text, language] of words) {
-        while (word.textContent) { word.textContent = word.textContent.slice(0, -1); await wait(45) }
-        comment.textContent = `// ${language}`
-        for (const c of text) { word.textContent += c; await wait(80) }
-        await wait(1400)
-      }
-    })()
+    const label = 'Switch to English'
+    const link = document.querySelector('#switch-lang')
+    Object.assign(link, { href: '/', hreflang: 'en', title: label, ariaLabel: label })
+    link.dataset.lang = 'en'
   })()
 </script>

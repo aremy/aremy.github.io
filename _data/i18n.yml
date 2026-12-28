@@ -16,8 +16,7 @@ en:
   decline: "Decline"
   accept: "Accept"
   nothing:
-    lead: "You were looking for something. You found Nothing."
-    missing: "No such file or directory"
+    lead: "You found Nothing."
     back: "Back to Nothing"
 fr:
   switch: "Switch to English"
@@ -37,6 +36,5 @@ fr:
   decline: "Refuser"
   accept: "Accepter"
   nothing:
-    lead: "Vous cherchiez quelque chose. Vous avez trouvé Nothing."
-    missing: "Aucun fichier ou dossier de ce nom"
+    lead: "Vous avez trouvé Nothing."
     back: "Retour à Nothing"

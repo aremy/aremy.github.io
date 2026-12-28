@@ -2,9 +2,9 @@
   <div class="container py-3 d-md-flex align-items-center justify-content-between">
     <p class="mb-3 mb-md-0 me-md-4">{{ t.ask }} <a href="{{ home }}cookies/">{{ t.more }}</a></p>
     <div class="d-flex gap-2 flex-shrink-0">
-      <button type="button" class="btn btn-outline-secondary" data-choice="no">{{ t.decline }}</button>
-      <button type="button" class="btn btn-outline-secondary" data-choice="yes">{{ t.accept }}</button>
+      <button type="button" class="btn btn-outline-secondary text-body" data-choice="no">{{ t.decline }}</button>
+      <button type="button" class="btn btn-outline-secondary text-body" data-choice="yes">{{ t.accept }}</button>
     </div>
   </div>
 </section>
-<script src="{{ '/assets/js/audience.js' | relative_url }}" data-id="{{ site.googletag }}" defer></script>
+<script src="{{ '/assets/js/audience.js' | relative_url }}?v={{ site.time | date: '%s' }}" data-id="{{ site.googletag }}" defer></script>

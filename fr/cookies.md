@@ -17,4 +17,4 @@ Vos choix de langue et de thème restent aussi dans votre navigateur et ne sont 
 
 Les autres projets de cette adresse demandent leur propre accord.
 
-<button type="button" id="manage-cookies" class="btn btn-outline-secondary" hidden>Changer mon choix</button>
+<button type="button" id="manage-cookies" class="btn btn-outline-secondary text-body" hidden>Changer mon choix</button>
