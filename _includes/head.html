@@ -19,7 +19,7 @@
 {% if page.url == "/" %}
 <link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
 <script>
-  // Language already chosen with the flag, otherwise the browser's first one among ours.
+  // Language already chosen in the menu, otherwise the browser's first one among ours.
   (() => {
     let lang
     try { lang = localStorage.getItem('lang') } catch { /* blocked */ }

@@ -79,6 +79,6 @@
   }
 
   if (choice === 'yes') begin()
-  // A browser that says "do not track me" (GPC) has already answered.
-  banner.hidden = !!choice || !!navigator.globalPrivacyControl
+  // A browser that says "do not track me" (GPC) has already answered. The 404 page never asks.
+  banner.hidden = !!choice || !!navigator.globalPrivacyControl || 'quiet' in banner.dataset
 })()

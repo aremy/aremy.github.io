@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-lg">
     <div class="container">
         <a class="navbar-brand" href="{{ home }}">Nothing</a>
-        <a class="nav-link order-lg-last ms-auto me-3 ms-lg-3 me-lg-0" id="switch-lang" href="{{ alternate | default: other_home | relative_url }}" hreflang="{{ other }}" lang="{{ other }}" data-lang="{{ other }}" title="{{ t.switch }}" aria-label="{{ t.switch }}"><img class="border rounded-1 d-block" src="{{ '/assets/img/flags/' | append: site.data.i18n[other].flag | append: '.svg' | relative_url }}" alt="" width="27" height="18"></a>
+        <a class="nav-link lang order-lg-last ms-auto me-3 ms-lg-3 me-lg-0 py-2 font-monospace small" id="switch-lang" href="{{ alternate | default: other_home | relative_url }}" hreflang="{{ other }}" data-lang="{{ other }}" title="{{ t.switch }}" aria-label="{{ t.switch }}"><span data-l="en">en</span><span class="px-1">/</span><span data-l="fr">fr</span></a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar"
             aria-controls="navbar" aria-expanded="false" aria-label="{{ t.menu }}">
             <span class="navbar-toggler-icon"></span>

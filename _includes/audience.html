@@ -1,4 +1,4 @@
-<section id="cookies" class="fixed-bottom bg-body-tertiary border-top" aria-label="{{ t.audience }}" hidden>
+<section id="cookies"{% if page.quiet %} data-quiet{% endif %} class="fixed-bottom bg-body-tertiary border-top" aria-label="{{ t.audience }}" hidden>
   <div class="container py-3 d-md-flex align-items-center justify-content-between">
     <p class="mb-3 mb-md-0 me-md-4">{{ t.ask }} <a href="{{ home }}cookies/">{{ t.more }}</a></p>
     <div class="d-flex gap-2 flex-shrink-0">

@@ -1,5 +1,4 @@
 en:
-  flag: gb
   switch: "Passer en français"
   tagline: "Exploring, learning, playing."
   toys: "Toys"
@@ -16,8 +15,11 @@ en:
   more: "Learn more"
   decline: "Decline"
   accept: "Accept"
+  nothing:
+    lead: "You were looking for something. You found Nothing."
+    missing: "No such file or directory"
+    back: "Back to Nothing"
 fr:
-  flag: fr
   switch: "Switch to English"
   tagline: "Explorer, apprendre, jouer."
   toys: "Toys"
@@ -34,3 +36,7 @@ fr:
   more: "En savoir plus"
   decline: "Refuser"
   accept: "Accepter"
+  nothing:
+    lead: "Vous cherchiez quelque chose. Vous avez trouvé Nothing."
+    missing: "Aucun fichier ou dossier de ce nom"
+    back: "Retour à Nothing"

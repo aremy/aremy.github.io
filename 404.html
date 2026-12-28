@@ -1,0 +1,69 @@
+---
+layout: base
+title: "404"
+permalink: /404.html
+# No consent question here: the page exists in one address for both languages.
+quiet: true
+---
+{%- comment -%} GitHub Pages serves this page for every unknown address, in both languages. {%- endcomment -%}
+<script>
+  (() => {
+    // Addresses that moved
+    const moved = { '/solar-system-book/': '/solar-system/' }
+    for (const [from, to] of Object.entries(moved)) if ((location.pathname + '/').startsWith(from)) return location.replace(to)
+
+    let lang
+    try { lang = localStorage.getItem('lang') } catch { /* blocked */ }
+    if (location.pathname.startsWith('/fr/')) lang = 'fr'
+    lang ||= navigator.languages.map((l) => l.slice(0, 2)).find((l) => l === 'fr' || l === 'en')
+    if (lang === 'fr') document.documentElement.lang = 'fr'
+  })()
+</script>
+
+<div class="container my-5 nothing">
+  <p class="font-monospace text-body-secondary mb-2">404 <span id="nothing-comment" aria-hidden="true"></span></p>
+  <h1 class="display-1 mb-4"><span class="visually-hidden">Nothing</span><span id="nothing-word" aria-hidden="true">Nothing</span><span class="cursor" aria-hidden="true"></span></h1>
+
+  {% for l in site.data.i18n %}{% assign code = l[0] %}{% assign n = l[1].nothing %}
+  <div lang="{{ code }}">
+    <p class="lead">{{ n.lead }}</p>
+    <pre class="border rounded p-3 my-4 bg-body-tertiary"><span class="text-body-secondary">$</span> ls <span data-path>?</span>
+<span class="text-body-secondary">ls: <span data-path>?</span>: {{ n.missing }}</span>
+<span class="text-body-secondary">$</span> cat /dev/null
+<span class="text-body-secondary">$</span> <span class="cursor" aria-hidden="true"></span></pre>
+    <a class="btn btn-project" href="{% if code == 'fr' %}/fr/{% else %}/{% endif %}">{{ n.back }} <i class="bi bi-arrow-right ms-2 d-inline-block" aria-hidden="true"></i></a>
+  </div>
+  {% endfor %}
+</div>
+
+<script>
+  (() => {
+    let path = location.pathname
+    try { path = decodeURI(path) } catch { /* shown as it is */ }
+    document.querySelectorAll('[data-path]').forEach((e) => { e.textContent = path })
+
+    // The menu is in English: in French, the switch must offer the other language.
+    if (document.documentElement.lang === 'fr') {
+      const label = 'Switch to English'
+      const link = document.querySelector('#switch-lang')
+      Object.assign(link, { href: '/', hreflang: 'en', title: label, ariaLabel: label })
+      link.dataset.lang = 'en'
+      document.querySelector('.navbar-brand').href = '/fr/'
+    }
+
+    // Nothing, in every language. One round, then it stops.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const words = [['null', 'Java'], ['None', 'Python'], ['nil', 'Ruby'], ['undefined', 'JavaScript'], ['void', 'C'], ['()', 'Rust'], ['NULL', 'SQL'], ['∅', 'maths'], ['Nothing', 'Scala']]
+    const word = document.querySelector('#nothing-word'), comment = document.querySelector('#nothing-comment')
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms))
+    ;(async () => {
+      await wait(1800)
+      for (const [text, language] of words) {
+        while (word.textContent) { word.textContent = word.textContent.slice(0, -1); await wait(45) }
+        comment.textContent = `// ${language}`
+        for (const c of text) { word.textContent += c; await wait(80) }
+        await wait(1400)
+      }
+    })()
+  })()
+</script>
