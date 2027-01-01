@@ -61,3 +61,15 @@ footer .avatar {
         color: var(--bs-body-color);
     }
 }
+
+// catalogue of models: the list scrolls in its own frame, under its column titles
+.models-scroll {
+    max-height: 36rem;
+    overflow: auto;
+
+    thead th {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+}

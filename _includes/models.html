@@ -1,0 +1,70 @@
+{%- comment %}
+Catalogue of the open-weight models that run on a PC: _data/models.json, written by scripts/models.py.
+{% endcomment -%}
+{%- assign m = t.models -%}
+{%- assign catalogue = site.data.models -%}
+<section class="mt-5 pt-4" id="models" aria-labelledby="models-title">
+  <h2 class="h1" id="models-title">{{ m.title }}</h2>
+  <p class="text-body-secondary">{{ m.intro }}</p>
+  <form class="row g-2 mb-3" id="models-filter" role="search" hidden>
+    <div class="col-sm-auto">
+      <label class="form-label small mb-1" for="models-ram">{{ m.my_ram }}</label>
+      <select class="form-select" id="models-ram">
+        <option value="">{{ m.any }}</option>
+        {%- for ram in catalogue.tiers %}
+        <option value="{{ ram }}">{{ ram }} {{ m.gb }}</option>
+        {%- endfor %}
+      </select>
+    </div>
+    <div class="col-sm">
+      <label class="form-label small mb-1" for="models-search">{{ m.search }}</label>
+      <input class="form-control" type="search" id="models-search" placeholder="qwen, vision, apache…" autocomplete="off">
+    </div>
+  </form>
+  <p class="small text-body-secondary mb-2"><span id="models-count" role="status">{{ catalogue.models | size }}</span> {{ m.versions }}</p>
+  <div class="models-scroll border rounded" tabindex="0" role="region" aria-labelledby="models-title">
+    <table class="table table-hover align-middle mb-0">
+      <thead>
+        <tr>
+          <th scope="col">{{ m.model }}</th>
+          <th scope="col" class="text-end">{{ m.ram }}</th>
+          <th scope="col" class="text-end">{{ m.download }}</th>
+          <th scope="col">{{ m.use }}</th>
+          <th scope="col">{{ m.licence }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for model in catalogue.models %}
+        <tr data-ram="{{ model.ram }}">
+          <th scope="row" class="fw-normal"><a href="https://ollama.com/library/{{ model.name }}">{{ model.name }}</a> <span class="text-body-secondary text-nowrap">{{ model.tag }}</span></th>
+          <td class="text-end text-nowrap fw-semibold">{{ model.ram }} {{ m.gb }}</td>
+          <td class="text-end text-nowrap">{% if lang == "fr" %}{{ model.size | replace: ".", "," }}{% else %}{{ model.size }}{% endif %} {{ m.gb }}</td>
+          <td>{% for use in model.uses %}{{ m.uses[use] | default: use }}{% unless forloop.last %}, {% endunless %}{% endfor %}</td>
+          <td>{{ model.licence | default: m.unstated }}</td>
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="small text-body-secondary mt-2">{{ m.method }} {{ m.updated }} {{ catalogue.updated | date: t.date }}.</p>
+</section>
+<script>
+  (() => {
+    const filter = document.querySelector('#models-filter')
+    const [ram, search] = [document.querySelector('#models-ram'), document.querySelector('#models-search')]
+    const rows = [...document.querySelectorAll('#models tbody tr')].map((row) => ({ row, ram: +row.dataset.ram, text: row.textContent.toLowerCase() }))
+    const apply = () => {
+      const words = search.value.toLowerCase().split(/\s+/).filter(Boolean)
+      let count = 0
+      for (const { row, ram: needed, text } of rows) {
+        row.hidden = (ram.value && needed > +ram.value) || !words.every((w) => text.includes(w))
+        if (!row.hidden) count++
+      }
+      document.querySelector('#models-count').textContent = count
+    }
+    filter.hidden = false
+    filter.addEventListener('input', apply)
+    filter.addEventListener('submit', (e) => e.preventDefault())
+    apply() // values kept by the browser on reload
+  })()
+</script>
