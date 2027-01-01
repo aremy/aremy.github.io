@@ -1,11 +1,10 @@
 {%- comment %}
 Catalogue of the open-weight models that run on a PC: _data/models.json, written by scripts/models.py.
 {% endcomment -%}
+{%- include lang.html -%}
 {%- assign m = t.models -%}
 {%- assign catalogue = site.data.models -%}
-<section class="mt-5 pt-4" id="models" aria-labelledby="models-title">
-  <h2 class="h1" id="models-title">{{ m.title }}</h2>
-  <p class="text-body-secondary">{{ m.intro }}</p>
+<section class="my-4" id="models" aria-label="{{ m.title }}">
   <form class="row g-2 mb-3" id="models-filter" role="search" hidden>
     <div class="col-sm-auto">
       <label class="form-label small mb-1" for="models-ram">{{ m.my_ram }}</label>
@@ -22,7 +21,7 @@ Catalogue of the open-weight models that run on a PC: _data/models.json, written
     </div>
   </form>
   <p class="small text-body-secondary mb-2"><span id="models-count" role="status">{{ catalogue.models | size }}</span> {{ m.versions }}</p>
-  <div class="models-scroll border rounded" tabindex="0" role="region" aria-labelledby="models-title">
+  <div class="models-scroll border rounded" tabindex="0" role="region" aria-label="{{ m.title }}">
     <table class="table table-hover align-middle mb-0">
       <thead>
         <tr>
@@ -46,7 +45,7 @@ Catalogue of the open-weight models that run on a PC: _data/models.json, written
       </tbody>
     </table>
   </div>
-  <p class="small text-body-secondary mt-2">{{ m.method }} {{ m.updated }} {{ catalogue.updated | date: t.date }}.</p>
+  <p class="small text-body-secondary mt-2">{{ m.updated }} {{ catalogue.updated | date: t.date }}.</p>
 </section>
 <script>
   (() => {

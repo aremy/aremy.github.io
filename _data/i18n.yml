@@ -19,8 +19,7 @@ en:
     lead: "You found Nothing."
     back: "Back to Nothing"
   models:
-    title: "Open models for your PC"
-    intro: "AI models with downloadable weights, and the RAM a computer needs to run them locally."
+    title: "Catalogue of the models"
     my_ram: "My computer's RAM"
     any: "Any"
     gb: "GB"
@@ -32,8 +31,7 @@ en:
     use: "Use"
     licence: "Licence"
     unstated: "Not stated"
-    method: "Source: the Ollama library, default quantization of each size. RAM is an estimate: download × 1.1 + 4 GB for the system, rounded up to a common amount; long contexts need more. Without a graphics card, large models run but slowly. Some licences restrict use: read them first."
-    updated: "Updated on"
+    updated: "Source: the Ollama library, as of"
     uses: {text: "Text", vision: "Vision", tools: "Tools", thinking: "Reasoning", embedding: "Embeddings", audio: "Audio", decision: "Decision"}
 fr:
   switch: "Switch to English"
@@ -56,8 +54,7 @@ fr:
     lead: "Vous avez trouvé Nothing."
     back: "Retour à Nothing"
   models:
-    title: "Modèles ouverts pour votre PC"
-    intro: "Les modèles d'IA aux poids téléchargeables, et la RAM nécessaire pour les faire tourner sur un ordinateur."
+    title: "Catalogue des modèles"
     my_ram: "RAM de mon ordinateur"
     any: "Toutes"
     gb: "Go"
@@ -69,6 +66,5 @@ fr:
     use: "Usage"
     licence: "Licence"
     unstated: "Non précisée"
-    method: "Source : la bibliothèque Ollama, quantification par défaut de chaque taille. La RAM est une estimation : téléchargement × 1,1 + 4 Go pour le système, arrondis à une quantité courante ; les longs contextes en demandent plus. Sans carte graphique, les gros modèles tournent, mais lentement. Certaines licences restreignent l'usage : à lire avant."
-    updated: "Mis à jour le"
+    updated: "Source : la bibliothèque Ollama, au"
     uses: {text: "Texte", vision: "Vision", tools: "Outils", thinking: "Raisonnement", embedding: "Embeddings", audio: "Audio", decision: "Décision"}

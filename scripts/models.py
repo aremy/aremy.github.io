@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes _data/models.json, the catalogue of the home page, from the Ollama library.
+"""Writes _data/models.json, the catalogue of the local-models post, from the Ollama library.
 
 Usage: python3 scripts/models.py   (standard library only, about a minute)
 """
